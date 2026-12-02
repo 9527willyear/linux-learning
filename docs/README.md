@@ -2,7 +2,19 @@
 用于学习linux指令，主打就是熟能生巧，了解每个指令作用
 
 # 网页
-https://darven-cs.github.io/linux-learning/
+https://9527willyear.github.io/linux-learning/
+
+# 学习路线（新同学从这里开始）
+
+本文档分三层，**按顺序学**，不要跳着看：
+
+| 层次 | 内容 | 目标 |
+|---|---|---|
+| ① 基础命令 | ls / cd / grep / chmod / ps …（下面前五个分组） | 能熟练操作文件、看懂权限 |
+| ② 进阶实战命令 | dmesg / journalctl / ss / tcpdump / iperf3 / vmstat / can-utils | 能排查日志、网络、性能问题 |
+| ③ 实战场景篇 | 车载测试场景中的命令组合运用 | 能把命令组合起来解决真实问题 |
+
+> 说明：本文档只讲 **Linux**。Android 车机的 adb/logcat 调试不属于 Linux 命令，会单独出文档。
 
 # 指南
 
@@ -63,7 +75,7 @@ https://darven-cs.github.io/linux-learning/
 | **uname**     | unix name      | 显示系统信息   | [uname](./daily-practice-uname.md)   |
 | **date**      | date（日期）       | 显示时间日期   | [date](./daily-practice-date.md)     |
 | **cal**       | calendar       | 显示日历     | [cal](./daily-practice-cal.md)       |
-| **systemctl** | system control | 系统操作     | [cal](./daily-practice-systemctl.md) |
+| **systemctl** | system control | 系统操作     | [systemctl](./daily-practice-systemctl.md) |
 
 ## 网络
 
@@ -75,9 +87,30 @@ https://darven-cs.github.io/linux-learning/
 | **ssh**         | secure shell           | 远程登录    | [ssh](./daily-practice-ssh.md)           |
 | **scp**         | secure copy            | 远程拷贝    | [scp](./daily-practice-scp.md)           |
 | **ftp**         | file transfer protocol | 文件传输    | [ftp](./daily-practice-ftp.md)           |
-| **netstat**     | network statistics     | 网络状态    | [netstat](./daily-practice-netstat.md)   |
-| **ifconfig/ip** | interface config       | 网络接口配置  | [ifconfig](./daily-practice-ifconfig.md) |
+| **netstat**     | network statistics     | 网络状态（**已淘汰**，请用 ss） | [netstat](./daily-practice-netstat.md)   |
+| **ifconfig/ip** | interface config       | 网络接口配置（**已淘汰**，请用 ip） | [ifconfig](./daily-practice-ifconfig.md) |
 | **ip**          | ip                     | 网络管理    | [ip](./daily-practice-ip.md)             |
+
+## 进阶实战命令
+
+| 命令 | 英文含义 | 功能 | 链接 |
+| --- | --- | --- | --- |
+| **dmesg** | display message | 查看内核日志（硬件/驱动层） | [dmesg](./daily-practice-dmesg.md) |
+| **journalctl** | journal control | 查看服务/系统日志（应用层） | [journalctl](./daily-practice-journalctl.md) |
+| **ss** | socket statistics | 查看端口与连接（netstat 的现代替代） | [ss](./daily-practice-ss.md) |
+| **tcpdump** | TCP dump | 网络抓包（配合 Wireshark 分析） | [tcpdump](./daily-practice-tcpdump.md) |
+| **iperf3** | internet perf v3 | 网络带宽/吞吐量测试 | [iperf3](./daily-practice-iperf3.md) |
+| **vmstat** | virtual memory statistics | 系统性能趋势（CPU/内存/IO） | [vmstat/iostat](./daily-practice-vmstat-iostat.md) |
+| **iostat** | IO statistics | 磁盘 IO 性能 | [vmstat/iostat](./daily-practice-vmstat-iostat.md) |
+| **can-utils** | CAN utilities | CAN 总线收发/监听/回放（SocketCAN） | [can-utils](./daily-practice-can-utils.md) |
+
+## 实战场景篇（车载测试）
+
+| 篇章 | 内容 | 链接 |
+| --- | --- | --- |
+| 总览与 vcan 练习环境 | 学什么、怎么练、零成本虚拟 CAN 环境搭建 | [总览](./car-linux-overview.md) |
+| CAN 与车载以太网实战 | can-utils、ip、iperf3、tcpdump、ss 的场景运用 | [网络实战](./car-linux-network.md) |
+| 日志·性能·接口实战 | journalctl/dmesg 分层排障、压测、curl/MQTT | [排障实战](./car-linux-debug.md) |
 
 ## 工具
 | 命令              | 英文含义                   | 功能      | 链接 |

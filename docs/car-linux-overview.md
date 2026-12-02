@@ -101,7 +101,7 @@ vcan0  123   [4]  11 22 33 44
 下一篇：CAN 与车载以太网命令实战（can-utils / ip / iperf3 / tcpdump / ss）
         │
         ▼
-第三篇：日志·性能·接口实战（dmesg / journalctl / adb logcat / top / stress-ng / curl / MQTT）
+第三篇：日志·性能·接口实战（dmesg / journalctl / top / stress-ng / curl / MQTT）
         │
         ▼
 终极目标：给你一个故障现象（如"车机偶发卡死"），你能自己组合命令定位
