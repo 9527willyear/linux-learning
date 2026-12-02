@@ -29,4 +29,6 @@ features:
     details: 理解并掌握Linux权限和用户管理命令
   - title: 工具
     details: Linux内置工具，熟悉tar、zip、unzip等常用工具
+  - title: 实战场景篇（车载测试）
+    details: CAN总线can-utils、车载以太网抓包、日志抓取、性能压测——真实工作场景中的Linux命令组合
 ---

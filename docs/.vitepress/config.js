@@ -98,11 +98,19 @@ export default defineConfig({
         items:[
           {text: 'tar',link: "/daily-practice-tar.html"}
         ]
+      },
+      {
+        text: '实战场景篇（车载测试）',
+        items: [
+          { text: '总览与 vcan 练习环境', link: '/car-linux-overview.html' },
+          { text: 'CAN 与车载以太网实战', link: '/car-linux-network.html' },
+          { text: '日志·性能·接口实战', link: '/car-linux-debug.html' }
+        ]
       }
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/Alfxue/linux-learning' }
+      { icon: 'github', link: 'https://github.com/9527willyear/linux-learning' }
     ]
   }
 })
