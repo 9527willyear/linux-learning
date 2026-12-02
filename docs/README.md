@@ -47,6 +47,8 @@ https://9527willyear.github.io/linux-learning/
 | **wc**   | word count                      | 统计行数、单词数、字节数      | [wc](./daily-practice-wc.md) |
 | **sort** | sort（排序）                        | 排序内容              | [sort](./daily-practice-sort.md) |
 | **uniq** | unique（唯一）                      | 去重                | [uniq](./daily-practice-uniq.md) |
+| **awk** | Aho/Weinberger/Kernighan | 按列处理文本、日志统计分析 | [awk](./daily-practice-awk.md) |
+| **sed** | stream editor | 流式编辑：替换/删除/提取行 | [sed](./daily-practice-sed.md) |
 
 ## 权限与用户
 
@@ -76,6 +78,8 @@ https://9527willyear.github.io/linux-learning/
 | **date**      | date（日期）       | 显示时间日期   | [date](./daily-practice-date.md)     |
 | **cal**       | calendar       | 显示日历     | [cal](./daily-practice-cal.md)       |
 | **systemctl** | system control | 系统操作     | [systemctl](./daily-practice-systemctl.md) |
+| **lsof** | list open files | 谁占用了文件/端口 | [lsof](./daily-practice-lsof.md) |
+| **nohup** | no hang up | 后台运行，断连不停 | [nohup](./daily-practice-nohup.md) |
 
 ## 网络
 
@@ -102,6 +106,7 @@ https://9527willyear.github.io/linux-learning/
 | **iperf3** | internet perf v3 | 网络带宽/吞吐量测试 | [iperf3](./daily-practice-iperf3.md) |
 | **vmstat** | virtual memory statistics | 系统性能趋势（CPU/内存/IO） | [vmstat/iostat](./daily-practice-vmstat-iostat.md) |
 | **iostat** | IO statistics | 磁盘 IO 性能 | [vmstat/iostat](./daily-practice-vmstat-iostat.md) |
+| **stress-ng** | stress next generation | 压力测试（CPU/内存/IO 打满） | [stress-ng](./daily-practice-stress-ng.md) |
 | **can-utils** | CAN utilities | CAN 总线收发/监听/回放（SocketCAN） | [can-utils](./daily-practice-can-utils.md) |
 
 ## 实战场景篇（车载测试）
@@ -116,4 +121,6 @@ https://9527willyear.github.io/linux-learning/
 | 命令              | 英文含义                   | 功能      | 链接 |
 | --------------- | ---------------------- | ------- | --- |
 | **tar**         | tape archive            | 压缩和解压缩文件 | [tar](./daily-practice-tar.md) |
+| **vim**         | Vi IMproved             | 文本编辑器（服务器上改文件必备） | [vim](./daily-practice-vim.md) |
+| **crontab**     | cron table              | 定时任务 | [crontab](./daily-practice-crontab.md) |
 | **screen** | screen      | 终端会话管理        | [screen](./daily-practice-screen.md)  |

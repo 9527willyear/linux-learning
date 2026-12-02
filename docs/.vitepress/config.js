@@ -49,7 +49,9 @@ export default defineConfig({
           { text: 'find', link: '/daily-practice-find.html' },
           { text: 'wc', link: '/daily-practice-wc.html' },
           { text: 'sort', link: '/daily-practice-sort.html' },
-          { text: 'uniq', link: '/daily-practice-uniq.html' }
+          { text: 'uniq', link: '/daily-practice-uniq.html' },
+          { text: 'awk 日志分析', link: '/daily-practice-awk.html' },
+          { text: 'sed 流编辑器', link: '/daily-practice-sed.html' }
         ]
       },
       {
@@ -77,7 +79,9 @@ export default defineConfig({
           { text: 'uptime', link: '/daily-practice-uptime.html' },
           { text: 'uname', link: '/daily-practice-uname.html' },
           { text: 'date', link: '/daily-practice-date.html' },
-          { text: 'cal', link: '/daily-practice-cal.html' }
+          { text: 'cal', link: '/daily-practice-cal.html' },
+          { text: 'lsof 谁占用了文件/端口', link: '/daily-practice-lsof.html' },
+          { text: 'nohup 后台任务', link: '/daily-practice-nohup.html' }
         ]
       },
       {
@@ -96,7 +100,9 @@ export default defineConfig({
       {
         text:'工具',
         items:[
-          {text: 'tar',link: "/daily-practice-tar.html"}
+          {text: 'tar',link: "/daily-practice-tar.html"},
+          {text: 'vim 编辑器', link: "/daily-practice-vim.html"},
+          {text: 'crontab 定时任务', link: "/daily-practice-crontab.html"}
         ]
       },
       {
@@ -108,6 +114,7 @@ export default defineConfig({
           { text: 'tcpdump 网络抓包', link: '/daily-practice-tcpdump.html' },
           { text: 'iperf3 带宽测试', link: '/daily-practice-iperf3.html' },
           { text: 'vmstat/iostat 性能观测', link: '/daily-practice-vmstat-iostat.html' },
+          { text: 'stress-ng 压力测试', link: '/daily-practice-stress-ng.html' },
           { text: 'can-utils CAN总线工具', link: '/daily-practice-can-utils.html' }
         ]
       },
