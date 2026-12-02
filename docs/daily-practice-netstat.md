@@ -1,5 +1,7 @@
 # netstat 网络状态
 
+> ⚠️ **已淘汰**：netstat 属于 net-tools 包，停止维护多年。请使用 [ss 命令](./daily-practice-ss.md)（`ss -tunlp`）。本页仅供看懂老资料时参考。
+
 `netstat network statistics`
 
 `网络状态` 显示网络连接、路由表、接口统计等网络相关信息。

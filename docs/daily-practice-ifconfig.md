@@ -1,5 +1,7 @@
 # ifconfig 网络接口配置
 
+> ⚠️ **已淘汰**：ifconfig 属于 net-tools 包，停止维护多年，新系统默认不装。请使用 [ip 命令](./daily-practice-ip.md)（`ip addr` / `ip link`）。本页仅供看懂老资料时参考。
+
 `ifconfig interface config`
 
 `网络接口配置` 配置和显示网络接口参数。
