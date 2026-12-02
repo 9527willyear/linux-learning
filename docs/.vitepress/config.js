@@ -83,6 +83,7 @@ export default defineConfig({
           { text: 'uname', link: '/daily-practice-uname.html' },
           { text: 'date', link: '/daily-practice-date.html' },
           { text: 'cal', link: '/daily-practice-cal.html' },
+          { text: 'systemctl', link: '/daily-practice-systemctl.html' },
           { text: 'lsof 谁占用了文件/端口', link: '/daily-practice-lsof.html' },
           { text: 'nohup 后台任务', link: '/daily-practice-nohup.html' },
           { text: 'watch 定时重复执行', link: '/daily-practice-watch.html' },
@@ -93,13 +94,14 @@ export default defineConfig({
         text: '网络命令',
         items: [
           { text: 'ping', link: '/daily-practice-ping.html' },
+          { text: 'ip（网络配置主力）', link: '/daily-practice-ip.html' },
           { text: 'curl', link: '/daily-practice-curl.html' },
           { text: 'wget', link: '/daily-practice-wget.html' },
           { text: 'ssh', link: '/daily-practice-ssh.html' },
           { text: 'scp', link: '/daily-practice-scp.html' },
           { text: 'ftp', link: '/daily-practice-ftp.html' },
-          { text: 'netstat', link: '/daily-practice-netstat.html' },
-          { text: 'ifconfig', link: '/daily-practice-ifconfig.html' }
+          { text: 'netstat（老设备用）', link: '/daily-practice-netstat.html' },
+          { text: 'ifconfig（老设备用）', link: '/daily-practice-ifconfig.html' }
         ]
       },
       {
@@ -108,7 +110,8 @@ export default defineConfig({
           {text: 'tar',link: "/daily-practice-tar.html"},
           {text: 'vim 编辑器', link: "/daily-practice-vim.html"},
           {text: 'crontab 定时任务', link: "/daily-practice-crontab.html"},
-          {text: 'tmux 终端复用', link: "/daily-practice-tmux.html"}
+          {text: 'tmux 终端复用', link: "/daily-practice-tmux.html"},
+          {text: 'screen 终端复用（老牌）', link: "/daily-practice-screen.html"}
         ]
       },
       {

@@ -2,7 +2,9 @@
 
 `ip = iproute2 工具集的核心命令`
 
-Linux 网络管理**唯一的标准命令**：看网卡、配 IP、查路由，全归它管。它一个就替代了 `ifconfig`（看网卡/IP）、`route`（路由）、`arp`（邻居表）三个老命令——所以老命令认识即可，**动手只用 ip**。
+Linux 网络管理**唯一的标准命令**：看网卡、配 IP、查路由，全归它管。它一个就替代了 `ifconfig`（看网卡/IP）、`route`（路由）、`arp`（邻居表）三个老命令。
+
+> **一个例外要牢记**：车载嵌入式设备常用 BusyBox 精简系统，量产 ECU、老款域控上可能**没有 ip 命令，只有 ifconfig/route**——所以新系统上用 ip，老设备上 ifconfig 也得会（见 [ifconfig 页](./daily-practice-ifconfig.md)）。
 
 ## 先理解：ip 的"对象"结构
 
@@ -128,7 +130,7 @@ ip -s link show eth0    # 5. 错误计数在涨吗（线束/硬件）？
 ## 面试高频问答
 
 **Q：ifconfig 和 ip 的区别？**（高频中的高频）
-A：ifconfig 属于 net-tools 包，已停止维护，新系统默认不装；ip 属于 iproute2，是现行标准，一个命令覆盖 ifconfig（地址）+ route（路由）+ arp（邻居表）的功能，且能显示更多信息（如 `ip -s link` 的详细错误统计）。看到老资料用 ifconfig 要认识，自己动手用 ip。
+A：ifconfig 属于 net-tools 包，已停止维护，新发行版默认不装；ip 属于 iproute2，是现行标准，一个命令覆盖 ifconfig（地址）+ route（路由）+ arp（邻居表），且信息更全（如 `ip -s link` 的错误统计）。**但要补一句**：车载嵌入式 BusyBox 系统上可能只有 ifconfig——答案是"新标准用 ip，老设备两个都得会"，这样答才完整。
 
 **Q：怎么查看和临时修改 IP 地址？**
 A：查看 `ip addr show`；临时添加 `sudo ip addr add 192.168.1.100/24 dev eth0`，删除用 `del`。注意这是临时生效，重启丢失，永久配置要改 Netplan/NetworkManager 配置。

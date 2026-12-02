@@ -1,6 +1,6 @@
 # ifconfig 网络接口配置
 
-> ⚠️ **已淘汰**：ifconfig 属于 net-tools 包，停止维护多年，新系统默认不装。请使用 [ip 命令](./daily-practice-ip.md)（`ip addr` / `ip link`）。本页仅供看懂老资料时参考。
+> ⚠️ **新旧更替要分环境**：在现代 Linux 发行版（Ubuntu 22.04 等）上，ifconfig 已被 [ip 命令](./daily-practice-ip.md)取代，默认不再安装。**但是**——车载嵌入式设备常用 BusyBox 精简系统，量产 ECU、老款域控上往往**只有 ifconfig 可用**。所以正确姿势是：新系统用 `ip`，老设备上 `ifconfig` 也要会看会用。
 
 `ifconfig interface config`
 

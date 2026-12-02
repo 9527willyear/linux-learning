@@ -1,6 +1,6 @@
 # netstat 网络状态
 
-> ⚠️ **已淘汰**：netstat 属于 net-tools 包，停止维护多年。请使用 [ss 命令](./daily-practice-ss.md)（`ss -tunlp`）。本页仅供看懂老资料时参考。
+> ⚠️ **新旧更替要分环境**：现代发行版上 netstat 已被 [ss 命令](./daily-practice-ss.md)取代（`ss -tunlp` 更快更全）。**但是**——车载嵌入式 BusyBox 系统、老款 ECU 上往往**只有 netstat**，所以两个都要会：新系统用 `ss`，老设备用 `netstat`。
 
 `netstat network statistics`
 

@@ -96,8 +96,8 @@ https://9527willyear.github.io/linux-learning/
 | **ssh**         | secure shell           | 远程登录    | [ssh](./daily-practice-ssh.md)           |
 | **scp**         | secure copy            | 远程拷贝    | [scp](./daily-practice-scp.md)           |
 | **ftp**         | file transfer protocol | 文件传输    | [ftp](./daily-practice-ftp.md)           |
-| **netstat**     | network statistics     | 网络状态（**已淘汰**，请用 ss） | [netstat](./daily-practice-netstat.md)   |
-| **ifconfig/ip** | interface config       | 网络接口配置（**已淘汰**，请用 ip） | [ifconfig](./daily-practice-ifconfig.md) |
+| **netstat**     | network statistics     | 网络状态（新系统用 ss，老嵌入式设备常用它） | [netstat](./daily-practice-netstat.md)   |
+| **ifconfig/ip** | interface config       | 网络接口配置（新系统用 ip，老嵌入式设备常用它） | [ifconfig](./daily-practice-ifconfig.md) |
 | **ip**          | ip                     | 网络管理    | [ip](./daily-practice-ip.md)             |
 
 ## 进阶实战命令
@@ -129,4 +129,5 @@ https://9527willyear.github.io/linux-learning/
 | **vim**         | Vi IMproved             | 文本编辑器（服务器上改文件必备） | [vim](./daily-practice-vim.md) |
 | **crontab**     | cron table              | 定时任务 | [crontab](./daily-practice-crontab.md) |
 | **tmux**        | terminal multiplexer    | 终端复用（断线会话不丢，可分屏） | [tmux](./daily-practice-tmux.md) |
+| **screen**      | screen                  | 终端复用（老牌，推荐用 tmux） | [screen](./daily-practice-screen.md) |
 | **screen** | screen      | 终端会话管理        | [screen](./daily-practice-screen.md)  |
