@@ -33,6 +33,7 @@ https://9527willyear.github.io/linux-learning/
 | **rm**    | remove                  | 删除文件/目录     | [rm](./daily-practice-rm.md) |
 | **cp**    | copy                    | 复制文件/目录     | [cp](./daily-practice-cp.md) |
 | **mv**    | move                    | 移动/重命名      | [mv](./daily-practice-mv.md) |
+| **管道/重定向** | pipe / redirect | 命令接力与输出存文件（\|、>、>>、2>&1、tee） | [管道](./daily-practice-pipe.md) |
 
 ## 文件查看与处理
 
@@ -49,6 +50,8 @@ https://9527willyear.github.io/linux-learning/
 | **uniq** | unique（唯一）                      | 去重                | [uniq](./daily-practice-uniq.md) |
 | **awk** | Aho/Weinberger/Kernighan | 按列处理文本、日志统计分析 | [awk](./daily-practice-awk.md) |
 | **sed** | stream editor | 流式编辑：替换/删除/提取行 | [sed](./daily-practice-sed.md) |
+| **diff** | difference | 对比文件差异（回归验证） | [diff](./daily-practice-diff.md) |
+| **xargs** | extended arguments | 把管道输出变成参数，批量处理 | [xargs](./daily-practice-xargs.md) |
 
 ## 权限与用户
 
@@ -80,6 +83,8 @@ https://9527willyear.github.io/linux-learning/
 | **systemctl** | system control | 系统操作     | [systemctl](./daily-practice-systemctl.md) |
 | **lsof** | list open files | 谁占用了文件/端口 | [lsof](./daily-practice-lsof.md) |
 | **nohup** | no hang up | 后台运行，断连不停 | [nohup](./daily-practice-nohup.md) |
+| **watch** | watch（监视） | 定时重复执行并刷新显示 | [watch](./daily-practice-watch.md) |
+| **mount** | mount（挂载） | 挂载U盘/SD卡/磁盘 | [mount](./daily-practice-mount.md) |
 
 ## 网络
 
@@ -123,4 +128,5 @@ https://9527willyear.github.io/linux-learning/
 | **tar**         | tape archive            | 压缩和解压缩文件 | [tar](./daily-practice-tar.md) |
 | **vim**         | Vi IMproved             | 文本编辑器（服务器上改文件必备） | [vim](./daily-practice-vim.md) |
 | **crontab**     | cron table              | 定时任务 | [crontab](./daily-practice-crontab.md) |
+| **tmux**        | terminal multiplexer    | 终端复用（断线会话不丢，可分屏） | [tmux](./daily-practice-tmux.md) |
 | **screen** | screen      | 终端会话管理        | [screen](./daily-practice-screen.md)  |

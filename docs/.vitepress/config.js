@@ -35,7 +35,8 @@ export default defineConfig({
           { text: 'rmdir', link: '/daily-practice-rmdir.html' },
           { text: 'rm', link: '/daily-practice-rm.html' },
           { text: 'cp', link: '/daily-practice-cp.html' },
-          { text: 'mv', link: '/daily-practice-mv.html' }
+          { text: 'mv', link: '/daily-practice-mv.html' },
+          { text: '管道与重定向', link: '/daily-practice-pipe.html' }
         ]
       },
       {
@@ -51,7 +52,9 @@ export default defineConfig({
           { text: 'sort', link: '/daily-practice-sort.html' },
           { text: 'uniq', link: '/daily-practice-uniq.html' },
           { text: 'awk 日志分析', link: '/daily-practice-awk.html' },
-          { text: 'sed 流编辑器', link: '/daily-practice-sed.html' }
+          { text: 'sed 流编辑器', link: '/daily-practice-sed.html' },
+          { text: 'diff 文件对比', link: '/daily-practice-diff.html' },
+          { text: 'xargs 批量处理', link: '/daily-practice-xargs.html' }
         ]
       },
       {
@@ -81,7 +84,9 @@ export default defineConfig({
           { text: 'date', link: '/daily-practice-date.html' },
           { text: 'cal', link: '/daily-practice-cal.html' },
           { text: 'lsof 谁占用了文件/端口', link: '/daily-practice-lsof.html' },
-          { text: 'nohup 后台任务', link: '/daily-practice-nohup.html' }
+          { text: 'nohup 后台任务', link: '/daily-practice-nohup.html' },
+          { text: 'watch 定时重复执行', link: '/daily-practice-watch.html' },
+          { text: 'mount 挂载U盘/磁盘', link: '/daily-practice-mount.html' }
         ]
       },
       {
@@ -102,7 +107,8 @@ export default defineConfig({
         items:[
           {text: 'tar',link: "/daily-practice-tar.html"},
           {text: 'vim 编辑器', link: "/daily-practice-vim.html"},
-          {text: 'crontab 定时任务', link: "/daily-practice-crontab.html"}
+          {text: 'crontab 定时任务', link: "/daily-practice-crontab.html"},
+          {text: 'tmux 终端复用', link: "/daily-practice-tmux.html"}
         ]
       },
       {
