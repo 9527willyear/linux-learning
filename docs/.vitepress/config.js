@@ -100,6 +100,19 @@ export default defineConfig({
         ]
       },
       {
+        text: '进阶实战命令',
+        items: [
+          { text: 'dmesg 内核日志', link: '/daily-practice-dmesg.html' },
+          { text: 'journalctl 服务日志', link: '/daily-practice-journalctl.html' },
+          { text: 'ss 端口与连接', link: '/daily-practice-ss.html' },
+          { text: 'tcpdump 网络抓包', link: '/daily-practice-tcpdump.html' },
+          { text: 'iperf3 带宽测试', link: '/daily-practice-iperf3.html' },
+          { text: 'vmstat/iostat 性能观测', link: '/daily-practice-vmstat-iostat.html' },
+          { text: 'adb/logcat 安卓调试', link: '/daily-practice-adb.html' },
+          { text: 'can-utils CAN总线工具', link: '/daily-practice-can-utils.html' }
+        ]
+      },
+      {
         text: '实战场景篇（车载测试）',
         items: [
           { text: '总览与 vcan 练习环境', link: '/car-linux-overview.html' },
