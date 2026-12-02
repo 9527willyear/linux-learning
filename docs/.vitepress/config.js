@@ -95,6 +95,7 @@ export default defineConfig({
         items: [
           { text: 'ping', link: '/daily-practice-ping.html' },
           { text: 'ip（网络配置主力）', link: '/daily-practice-ip.html' },
+          { text: 'ss 端口与连接', link: '/daily-practice-ss.html' },
           { text: 'curl', link: '/daily-practice-curl.html' },
           { text: 'wget', link: '/daily-practice-wget.html' },
           { text: 'ssh', link: '/daily-practice-ssh.html' },
@@ -119,7 +120,6 @@ export default defineConfig({
         items: [
           { text: 'dmesg 内核日志', link: '/daily-practice-dmesg.html' },
           { text: 'journalctl 服务日志', link: '/daily-practice-journalctl.html' },
-          { text: 'ss 端口与连接', link: '/daily-practice-ss.html' },
           { text: 'tcpdump 网络抓包', link: '/daily-practice-tcpdump.html' },
           { text: 'iperf3 带宽测试', link: '/daily-practice-iperf3.html' },
           { text: 'vmstat/iostat 性能观测', link: '/daily-practice-vmstat-iostat.html' },
