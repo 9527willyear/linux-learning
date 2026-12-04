@@ -43,11 +43,11 @@ https://9527willyear.github.io/linux-learning/
 | **less** | less（更少）                        | 分页查看（比 `more` 强大） | [less](./daily-practice-less.md) |
 | **head** | head（头部）                        | 查看前几行             | [head](./daily-practice-head.md) |
 | **tail** | tail（尾部）                        | 查看后几行/动态监控日志      | [tail](./daily-practice-tail.md) |
-| **grep** | global regular expression print | 全局正则表达式搜索         | [grep](./daily-practice-grep.md) |
+| **grep** | global regular expression print | 全局正则表达式搜索（黄金管道第一环：筛） | [grep](./daily-practice-grep.md) |
+| **sort** | sort（排序）                        | 排序内容（黄金管道第二环：排） | [sort](./daily-practice-sort.md) |
+| **uniq** | unique（唯一）                      | 去重计数（黄金管道第三环：算） | [uniq](./daily-practice-uniq.md) |
+| **wc**   | word count                      | 统计行数（黄金管道收尾：数） | [wc](./daily-practice-wc.md) |
 | **find** | find（查找）                        | 查找文件/目录           | [find](./daily-practice-find.md) |
-| **wc**   | word count                      | 统计行数、单词数、字节数      | [wc](./daily-practice-wc.md) |
-| **sort** | sort（排序）                        | 排序内容              | [sort](./daily-practice-sort.md) |
-| **uniq** | unique（唯一）                      | 去重                | [uniq](./daily-practice-uniq.md) |
 | **awk** | Aho/Weinberger/Kernighan | 按列处理文本、日志统计分析 | [awk](./daily-practice-awk.md) |
 | **sed** | stream editor | 流式编辑：替换/删除/提取行 | [sed](./daily-practice-sed.md) |
 | **diff** | difference | 对比文件差异（回归验证） | [diff](./daily-practice-diff.md) |
