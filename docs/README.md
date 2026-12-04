@@ -74,7 +74,7 @@ https://9527willyear.github.io/linux-learning/
 | **top**       | top（顶部）        | 动态显示进程   | [top](./daily-practice-top.md)       |
 | **kill**      | kill（杀死）       | 终止进程     | [kill](./daily-practice-kill.md)     |
 | **df**        | disk free      | 查看磁盘空间   | [df](./daily-practice-df.md)         |
-| **du**        | disk usage     | 查看磁盘占用   | [du](./daily-practice-du.md)         |
+| **du**        | disk usage     | 查看磁盘占用   | [du](./daily-practice-df.md)（并入 df 页）         |
 | **free**      | free（空闲）       | 查看内存使用情况 | [free](./daily-practice-free.md)     |
 | **uptime**    | uptime（运行时间）   | 系统运行时长   | [uptime](./daily-practice-uptime.md) |
 | **uname**     | unix name      | 显示系统信息   | [uname](./daily-practice-uname.md)   |
@@ -94,7 +94,7 @@ https://9527willyear.github.io/linux-learning/
 | **curl**        | client URL             | 发送网络请求  | [curl](./daily-practice-curl.md)         |
 | **wget**        | web get                | 下载文件    | [wget](./daily-practice-wget.md)         |
 | **ssh**         | secure shell           | 远程登录    | [ssh](./daily-practice-ssh.md)           |
-| **scp**         | secure copy            | 远程拷贝    | [scp](./daily-practice-scp.md)           |
+| **scp**         | secure copy            | 远程拷贝    | [scp](./daily-practice-ssh.md)（并入 ssh 页）           |
 | **ftp**         | file transfer protocol | 文件传输    | [ftp](./daily-practice-ftp.md)           |
 | **netstat**     | network statistics     | 网络状态（新系统用 ss，老嵌入式设备常用它） | [netstat](./daily-practice-netstat.md)   |
 | **ifconfig/ip** | interface config       | 网络接口配置（新系统用 ip，老嵌入式设备常用它） | [ifconfig](./daily-practice-ifconfig.md) |

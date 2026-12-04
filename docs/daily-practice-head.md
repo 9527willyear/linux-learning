@@ -39,3 +39,10 @@ head -n 5 /etc/passwd
 head -c 50 example.txt
 # 显示example.txt文件的前50个字节
 ```
+## 坑与技巧
+
+- **head/tail 是日志分析的"取景框"**：排行榜组合 `sort | uniq -c | sort -rn | head -10` 的最后一步就是 head——"取前 10 名"
+- **head -n 可以用负数**：`head -n -5 file` 显示"除了最后 5 行"的所有内容（去掉日志结尾几行的场景）
+- **和 tail 配合取中间段**：取第 91~100 行——`head -100 file | tail -10`（先截前 100，再取后 10）
+- **管道里 head 会让上游命令收到 SIGPIPE**：`cat 大文件 | head` 时 cat 会被提前终止，这是正常机制不是报错
+- **看结尾请用 [tail](./daily-practice-tail.md)**：`tail -f` 实时跟踪日志是 head 做不到的

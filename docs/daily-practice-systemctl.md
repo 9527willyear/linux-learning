@@ -1,120 +1,139 @@
-# systemctl 系统的启动，停止，自启动，状态，日志
+# systemctl 服务管理
 
+`systemctl = system control（系统控制）`
 
-## 常用指令
+systemd 是 Linux 的"服务大管家"——系统里跑的各种后台服务（nginx、docker、自定义的采集程序）都由它统一管。systemctl 就是你对这个大管家下达指令的入口：**启动、停止、重启、开机自启、看状态**。
 
-| 命令                                          | 作用                                             |            |
-| ------------------------------------------- | ---------------------------------------------- | ---------- |
-| `systemctl start nginx`                     | 立即启动                                           |            |
-| `systemctl stop nginx`                      | 立即停止                                           |            |
-| `systemctl restart nginx`                   | 重启（先 stop 再 start）                             |            |
-| `systemctl reload nginx`                    | 平滑重载配置（PID 不变）                                 |            |
-| `systemctl status nginx`                    | 看运行状态、 cgroup、最近 10 行日志                        |            |
-| `systemctl is-active nginx`                 | 返回 0 表示运行中，脚本里常用                               |            |
-| `systemctl is-enabled nginx`                | 返回 0 表示已设为开机自启                                 |            |
-| `systemctl enable nginx`                    | 把服务加入开机自启（创建 /etc/systemd/system/\*.wants/ 软链） |            |
-| `systemctl disable nginx`                   | 取消开机自启                                         |            |
-| `systemctl mask nginx`                      | 彻底屏蔽（软链指向 /dev/null），连手动都启不了                   |            |
-| `systemctl unmask nginx`                    | 解除屏蔽                                           |            |
-| `systemctl list-units --type=service`       | 查看已加载的服务                                       |            |
-| \`systemctl list-unit-files                 | grep enabled\`                                 | 只看“开机自启”清单 |
-| `systemctl daemon-reload`                   | 修改了 \*.service 文件后重载配置                         |            |
-| `systemctl show nginx`                      | 打印所有属性（环境变量、PID、启动时间等）                         |            |
-| `systemctl kill nginx --signal=HUP`         | 给主进程发信号，比 kill 精准                              |            |
-| `systemctl isolate multi-user.target`       | 切换运行级别（不含图形）                                   |            |
-| `systemctl poweroff` / `reboot` / `suspend` | 关机、重启、休眠                                       |            |
-| `systemctl --failed`                        | 列出启动失败的服务，排障神器                                 |            |
-| `journalctl -u nginx -f`                    | 实时刷该服务的日志                                      |            |
+## 先理解：服务（service）是什么
 
+服务 = 在后台持续运行的程序。比如：
 
-## 一、基础命令速查表
+- nginx：一直跑着等 HTTP 请求
+- sshd：一直跑着等 SSH 连接
+- 车载场景：数据采集服务一直跑着往服务器传日志
 
-### 服务生命周期管理
-```bash
-systemctl start <服务名>        # 启动服务
-systemctl stop <服务名>         # 停止服务
-systemctl restart <服务名>      # 重启服务
-systemctl reload <服务名>       # 重新加载配置（不重启进程）
-systemctl status <服务名>       # 查看服务状态
+这些程序不是你手动 `./app` 启动的（那样终端一关就没了），而是注册给 systemd，让它**开机自动拉起、崩溃自动重启、统一管日志**。
+
+## 输出怎么看（status 逐行解读）
+
+```shell
+systemctl status nginx
 ```
 
-### 开机自启管理
-```bash
-systemctl enable <服务名>       # 设置开机自启
-systemctl disable <服务名>      # 取消开机自启
-systemctl is-enabled <服务名>   # 检查是否开机自启
+```
+● nginx.service - A high performance web server
+   Loaded: loaded (/lib/systemd/system/nginx.service; enabled; ...)  ← ①
+   Active: active (running) since Mon 10:23:45; 2h 31min ago          ← ②
+ Main PID: 1234 (nginx)                                                ← ③
+    Tasks: 3 (limit: 4915)
+   Memory: 12.5M                                                       ← ④
+   CGroup: /system.slice/nginx.service
+           ├─1234 nginx: master process
+           └─1235 nginx: worker process
+Mon 14:55:01 systemd[1]: Starting nginx...                            ← ⑤
+Mon 14:55:02 systemd[1]: Started nginx.
 ```
 
-### 系统状态查看
-```bash
-systemctl list-units           # 列出所有活动单元
-systemctl list-units --failed  # 列出失败的单元
-systemctl list-unit-files      # 列出所有单元文件
+| 行 | 含义 | 排查时看什么 |
+| --- | --- | --- |
+| ① Loaded | 服务文件加载情况、`enabled`=开机自启 | enabled/disabled 对不对 |
+| ② Active | **当前状态**：active (running) 正常；failed 挂了；inactive 没启动 | 第一眼就看这行 |
+| ③ Main PID | 主进程号 | 配合 ps/kill 用 |
+| ④ Memory | 内存占用 | 内存泄漏线索 |
+| ⑤ 最近日志 | 最后几行日志 | 启动失败原因常写在这 |
+
+## 高频命令（按使用频率排序）
+
+```shell
+# 状态与启停（需要 sudo）
+sudo systemctl status nginx      # 看状态（排查第一步）
+sudo systemctl start nginx       # 启动
+sudo systemctl stop nginx        # 停止
+sudo systemctl restart nginx     # 重启（改了配置后用）
+
+# 开机自启
+sudo systemctl enable nginx      # 设置开机自启
+sudo systemctl disable nginx     # 取消开机自启
+
+# 排查专用
+sudo systemctl --failed          # 列出所有启动失败的服务（排障神器）
+sudo systemctl list-units --type=service --state=running   # 看正在跑的服务
+journalctl -u nginx -f           # 实时看该服务的日志（配合 journalctl 页）
 ```
 
-### 系统控制
-```bash
-systemctl reboot               # 重启系统
-systemctl poweroff             # 关机
-systemctl suspend              # 休眠
-systemctl hibernate            # 挂起到磁盘
-```
-
-## 二、3个核心概念（面试常问）
-
-### Unit（单元）
-后缀决定类型：
-- `.service`（服务）- 最常用的服务单元
-- `.target`（运行级别）- 定义系统状态
-- `.socket`（套接字激活）- 基于套接字的激活
-- `.timer`（定时任务）- 替代cron的定时器
-- `.mount`（挂载点）- 文件系统挂载
-- `.device`（设备）- 硬件设备单元
-
-### Target（运行目标）
-替代 SysV 的 runlevel：
-- `graphical.target` ≈ runlevel 5（图形界面）
-- `multi-user.target` ≈ runlevel 3（多用户命令行）
-- `rescue.target` ≈ runlevel 1（救援模式）
-- `emergency.target`（紧急模式）
+## 实战场景
 
 ```bash
-# 查看当前运行级别
-systemctl get-default
+# 场景1：服务挂了排查四步走（标准动作，背下来）
+sudo systemctl status myapp          # ① 看状态和最近日志
+journalctl -u myapp -n 50            # ② 看更完整的日志找报错
+sudo systemctl restart myapp         # ③ 尝试重启
+sudo systemctl status myapp          # ④ 确认恢复 active (running)
 
-# 设置默认运行级别
-systemctl set-default multi-user.target
+# 场景2：台架上的采集服务改了配置不生效
+sudo systemctl restart data-collector    # 改配置必须重启才生效
 
-# 切换到指定运行级别
-systemctl isolate graphical.target
+# 场景3：部署新服务后设置开机自启（重启设备后不用手动拉）
+sudo systemctl enable data-collector
+sudo systemctl is-enabled data-collector   # 验证：输出 enabled
+
+# 场景4：设备重启后发现服务没起来，批量查失败服务
+sudo systemctl --failed
 ```
 
-### Wants/Requires（依赖关系）
-- **Wants**：弱依赖，失败也能启动
-- **Requires**：强依赖，依赖失败则本服务停止
-- **After/Before**：启动顺序控制
+## enable 和 start 的区别（高频混淆点）
 
-## 三、实战案例（含排坑）
+```
+start  = 现在跑起来（重启设备后就没了）
+enable = 注册"开机时自动跑"（现在不一定在跑）
 
-### 案例1：修改了 nginx.service 文件后服务起不来？
+新部署服务要两条都执行：
+sudo systemctl start myapp     ← 现在跑
+sudo systemctl enable myapp    ← 以后开机自动跑
 
-**问题现象：**
-```bash
-systemctl restart nginx
-# 服务无法启动或配置未生效
+（或一条：sudo systemctl enable --now myapp）
 ```
 
-**解决方案：**
-```bash
-systemctl daemon-reload    # 1. 重载配置（关键步骤！）
-systemctl restart nginx    # 2. 再重启服务
+## 踩坑记录
+
+- `restart` 会短暂中断服务（先停再启）；只想重新读配置用 `reload`（不是所有服务都支持）
+- 改了服务的 `.service` 配置文件后必须 `sudo systemctl daemon-reload`，否则 systemctl 还按旧配置跑
+- 服务启动失败先看 `journalctl -u 服务名 -n 50`，**不要盲重启**——重启解决不了配置错误
+- `Active: active (exited)` 不是异常！一次性任务（跑完就退出的脚本型服务）正常状态就是这个
+
+## 练一练
+
+::: details 练习 1：设备重启后发现 nginx 没启动，怎么排查并彻底解决？
+```shell
+sudo systemctl status nginx        # 发现是 inactive (dead)
+sudo systemctl start nginx         # 先拉起来恢复业务
+sudo systemctl enable nginx        # 设开机自启，根治"重启就没了"
 ```
+:::
 
-**原因分析：**
-- systemd 会缓存 unit 文件
-- 修改配置文件后必须执行 `daemon-reload` 重新加载
-- **忘记 daemon-reload 是 90% 新人的坑**
+::: details 练习 2：列出系统里所有启动失败的服务
+```shell
+sudo systemctl --failed
+```
+:::
 
-### 案例2：禁止用户手动启动某服务
+## 面试高频问答
 
-**需求：**完全禁用某个
+**Q：systemctl 常用命令？**
+A：status 看状态、start/stop/restart 启停、enable/disable 开机自启、--failed 查失败服务。日志配合 `journalctl -u 服务名`。
+
+**Q：enable 和 start 的区别？**
+A：start 立即启动（重启失效）；enable 设置开机自启（不影响当前）。新服务要两个都做，或 `enable --now` 一条搞定。
+
+**Q：服务起不来了怎么排查？**
+A：`status` 看最近日志 → `journalctl -u 服务名 -n 50` 看完整日志找报错 → 修配置/依赖 → `daemon-reload`（如果改了 service 文件）→ restart。
+
+**Q：改了 .service 文件要注意什么？**
+A：必须 `sudo systemctl daemon-reload` 让 systemd 重新加载配置，再 restart 服务，否则修改不生效。
+
+## 小结
+
+- 五件套：status / start / stop / restart / enable
+- 排查先看 `status` 的 Active 行和最近日志，再 `journalctl -u` 深挖
+- enable ≠ start：一个管"以后开机跑"，一个管"现在跑"
+- 改 service 文件后先 `daemon-reload`

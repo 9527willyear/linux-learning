@@ -45,3 +45,19 @@ name="world"
 echo "hello $name"
 hello world
 ```
+## 坑与技巧
+
+- **单引号 vs 双引号（脚本最大坑之一）**：
+
+```shell
+name="Tom"
+echo "hello $name"     # 输出 hello Tom（双引号会解析变量）
+echo 'hello $name'     # 输出 hello $name（单引号原样输出）
+```
+
+想让变量生效用双引号；内容里有 `$`、`!`、反引号等特殊字符想原样输出用单引号。
+
+- **echo 写文件是覆盖**：`echo x > file` 会把原内容清空，追加必须 `>>`
+- **脚本里 echo 是调试利器**：脚本逻辑不生效时，在关键位置 `echo "DEBUG: 变量=$var"` 打印中间值——最低成本排错法
+- **echo -e 的兼容性**：`echo -e "a\nb"` 在部分精简 shell（车机 busybox）里行为不同，写跨平台脚本时改用 `printf "a\nb\n"` 更稳
+- **配合 sudo 写系统文件**：`echo x | sudo tee /etc/config`——直接 `sudo echo x > /etc/config` 会失败（重定向不走 sudo）

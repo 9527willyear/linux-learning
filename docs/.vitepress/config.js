@@ -77,7 +77,7 @@ export default defineConfig({
           { text: 'top', link: '/daily-practice-top.html' },
           { text: 'kill', link: '/daily-practice-kill.html' },
           { text: 'df', link: '/daily-practice-df.html' },
-          { text: 'du', link: '/daily-practice-du.html' },
+          { text: 'du（已并入 df 页）', link: '/daily-practice-df.html' },
           { text: 'free', link: '/daily-practice-free.html' },
           { text: 'uptime', link: '/daily-practice-uptime.html' },
           { text: 'uname', link: '/daily-practice-uname.html' },
@@ -99,7 +99,7 @@ export default defineConfig({
           { text: 'curl', link: '/daily-practice-curl.html' },
           { text: 'wget', link: '/daily-practice-wget.html' },
           { text: 'ssh', link: '/daily-practice-ssh.html' },
-          { text: 'scp', link: '/daily-practice-scp.html' },
+          { text: 'scp（已并入 ssh 页）', link: '/daily-practice-ssh.html' },
           { text: 'ftp', link: '/daily-practice-ftp.html' },
           { text: 'netstat（老设备用）', link: '/daily-practice-netstat.html' },
           { text: 'ifconfig（老设备用）', link: '/daily-practice-ifconfig.html' }
