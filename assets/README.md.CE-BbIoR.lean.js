@@ -1,0 +1,1 @@
+import{_ as d,c as r,o as a,ag as e}from"./chunks/framework.DcRKaEbg.js";const p=JSON.parse('{"title":"描述","description":"","frontmatter":{},"headers":[],"relativePath":"README.md","filePath":"README.md"}'),h={name:"README.md"};function s(o,t,i,n,l,c){return a(),r("div",null,[...t[0]||(t[0]=[e("",25)])])}const m=d(h,[["render",s]]);export{p as __pageData,m as default};
